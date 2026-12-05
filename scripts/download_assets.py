@@ -20,10 +20,9 @@ FASTREID_DIR = ROOT / "fast-reid"
 # ---------- 下载地址 ----------
 # YOLOv8n 检测权重（ultralytics 官方，无需自己上传）
 YOLO_URL = "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt"
-# FastReID R50 预训练权重：直接用官方 MODEL_ZOO 发布（BoT(R50)，Market1501，Rank-1 94.4%）
-REID_WEIGHT_URL = "https://github.com/JDAI-CV/fast-reid/releases/download/v0.1.1/market_bot_R50.pth"
-# 备用：若官方链接失效或太慢，可换成自己仓库的 Releases 地址（上传同名文件后替换）：
-# REID_WEIGHT_URL = "https://github.com/bixiaoqin/SmartGuard-ReID/releases/download/v0.1/market_bot_R50.pth"
+# FastReID R50 预训练权重：从本仓库 Release 下载（备用：官方 MODEL_ZOO v0.1.1）
+REID_WEIGHT_URL = "https://github.com/bixiaoqin/SmartGuard-ReID/releases/download/weights-v1/market_bot_R50.pth"
+REID_WEIGHT_URL_FALLBACK = "https://github.com/JDAI-CV/fast-reid/releases/download/v0.1.1/market_bot_R50.pth"
 # FastReID 源码
 FASTREID_REPO = "https://github.com/JDAI-CV/fast-reid.git"
 
@@ -66,10 +65,13 @@ def main():
         try:
             download(REID_WEIGHT_URL, reid_dest)
         except Exception as e:
-            print(f"\n[失败] ReID 权重下载出错：{e}")
-            print("  请确认管理员已创建 v0.1 Release 并上传 market_bot_R50.pth；")
-            print("  或手动从 Releases 页面下载后放到 weights/ 目录。")
-            sys.exit(1)
+            print(f"\n[提示] 本仓库 Release 下载出错（{e}），改用官方 MODEL_ZOO 源...")
+            try:
+                download(REID_WEIGHT_URL_FALLBACK, reid_dest)
+            except Exception as e2:
+                print(f"\n[失败] ReID 权重下载出错：{e2}")
+                print("  请到 Releases 页面手动下载 market_bot_R50.pth 放入 weights/ 目录。")
+                sys.exit(1)
 
     # 3. FastReID 源码
     if FASTREID_DIR.exists():

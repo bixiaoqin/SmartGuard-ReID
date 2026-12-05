@@ -44,7 +44,10 @@ class ReIDExtractor:
         # 官方 2020 权重与本地 2023 源码的键名差异映射：
         #   heads.bnneck.*     -> heads.bottleneck.0.*
         #   heads.classifier.* -> heads.*
-        sd = torch.load(weights_path, map_location="cpu")
+        try:  # torch>=2.6 默认 weights_only=True，会拒载旧版权重；torch 1.x 无该参数
+            sd = torch.load(weights_path, map_location="cpu", weights_only=False)
+        except TypeError:
+            sd = torch.load(weights_path, map_location="cpu")
         if "model" in sd:
             sd = sd["model"]
         remapped = {}

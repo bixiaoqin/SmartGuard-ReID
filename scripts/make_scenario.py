@@ -3,7 +3,7 @@
 三场景测试集生成脚本：把一组行人小图整理成 场景测试集 + rank list 对比图
 
 适用：下载好数据集后，为 常规/遮挡/换衣 三场景各生成一套 query + gallery + rank list
-（这三张 rank list 图就是中期汇报 PPT 的核心素材）
+
 
 用法示例（下载并解压数据集到 data/datasets/ 后）：
   # 常规场景（Market-1501 测试集）

@@ -1,0 +1,22 @@
+# 云端部署专用依赖（Linux 沙箱）。本机开发请用 requirements.txt
+# torch/torchvision 由安装命令单独从 CPU 源安装（先装，避免 ultralytics 拉到 CUDA 版）：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# 版本从宽：沙箱 Python 版本未知，钉死小版本容易踩不兼容
+
+flask
+numpy<3
+opencv-python-headless
+pillow
+matplotlib
+scipy
+scikit-learn
+ultralytics
+ultralytics-thop
+fvcore
+yacs
+tabulate
+portalocker
+iopath
+PyYAML
+tqdm
+termcolor

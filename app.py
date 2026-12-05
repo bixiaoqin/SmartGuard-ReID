@@ -11,6 +11,9 @@
   python app.py        # 浏览器打开 http://127.0.0.1:5000
 """
 import time
+import os
+import socket
+import threading
 from pathlib import Path
 
 import cv2
@@ -42,6 +45,8 @@ _detector = None
 def get_engine():
     global _engine
     if _engine is None:
+        from scripts.ensure_weights import ensure_all
+        ensure_all()   # 缺权重时自动从 GitHub Release 下载
         _engine = ReIDExtractor(str(REID_WEIGHTS))
     return _engine
 
@@ -49,6 +54,8 @@ def get_engine():
 def get_detector():
     global _detector
     if _detector is None:
+        from scripts.ensure_weights import ensure_all
+        ensure_all()
         _detector = FrameDetector(str(YOLO_WEIGHTS))
     return _detector
 
@@ -68,10 +75,16 @@ class ReIDService:
         cache = OUTPUT_DIR / f"gallery_feats_{self.gallery_dir.parent.name}_{self.gallery_dir.name}.npz"
         if cache.exists():
             data = np.load(cache, allow_pickle=True)
-            self.gallery_paths = list(data["paths"])
-            self.gallery_feats = data["feats"]
-            print(f"[图库] 从缓存加载 {len(self.gallery_paths)} 条特征: {self.gallery_dir}")
-            return
+            # 缓存里的路径可能是另一台机器的绝对路径，按文件名重映射到当前图库目录
+            paths = [self.gallery_dir / Path(p).name for p in data["paths"]]
+            keep = [i for i, p in enumerate(paths) if p.exists()]
+            if not keep:
+                print(f"[图库] 缓存路径全部失效，重新提特征: {self.gallery_dir}")
+            else:
+                self.gallery_paths = [str(paths[i]) for i in keep]
+                self.gallery_feats = data["feats"][keep]
+                print(f"[图库] 从缓存加载 {len(self.gallery_paths)} 条特征: {self.gallery_dir}")
+                return
 
         images = list_images(self.gallery_dir)
         feats, paths = [], []
@@ -211,9 +224,25 @@ def cache_file(name):
     return send_file(CACHE_DIR / name)
 
 
+def _lan_ip():
+    """获取本机局域网 IP（用于同 WiFi 设备访问）"""
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        return ip
+    except Exception:
+        return "127.0.0.1"
+
+
 if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))   # 云平台通过 PORT 环境变量注入端口
     print("=" * 50)
     print("安防追踪原型系统（SmartGuard-ReID）")
-    print("浏览器打开 http://127.0.0.1:5000")
+    print(f"  本机访问:   http://127.0.0.1:{port}")
+    print(f"  局域网访问: http://{_lan_ip()}:{port}   （同一 WiFi 下的手机/其他电脑可用）")
     print("=" * 50)
-    app.run(debug=False, host="127.0.0.1", port=5000)
+    # 后台预取权重（云端沙箱首次部署时本地缺权重，边起服务边下载）
+    threading.Thread(target=lambda: get_engine(), daemon=True).start()
+    app.run(debug=False, host="0.0.0.0", port=port)

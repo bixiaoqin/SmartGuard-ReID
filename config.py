@@ -29,8 +29,16 @@ SCENARIO_DIR = DATA_DIR / "scenarios"   # 三场景测试集（常规/遮挡/换
 # ---------- 完整数据集（本地使用，不入库） ----------
 DATASETS_DIR = DATA_DIR / "datasets"
 MARKET_DIR = DATASETS_DIR / "Market-1501"
-# CAMPUS 多机位监控视频（跨镜头演示的视频源，仅本机存在，不入库）
-CAMPUS_VIDEO_DIR = Path("D:/dataset/database_path/multiview-database/CAMPUS/Garden2")
+# CAMPUS 多机位监控视频（跨镜头演示的视频源，不入库）
+# 优先用项目内的演示视频（云部署用）；本机若有完整数据集路径则用完整数据集
+_local_videos = DATA_DIR / "campus" / "videos"
+_full_videos = Path("D:/dataset/database_path/multiview-database/CAMPUS/Garden2")
+if _local_videos.exists() and any(_local_videos.glob("*.mp4")):
+    CAMPUS_VIDEO_DIR = _local_videos
+elif _full_videos.exists():
+    CAMPUS_VIDEO_DIR = _full_videos
+else:
+    CAMPUS_VIDEO_DIR = _local_videos
 # CAMPUS 其他机位裁好的行人小图（跨镜头检索的图库，不入库）
 CAMPUS_GALLERY_DIR = DATA_DIR / "campus" / "gallery"
 
