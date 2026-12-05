@@ -1,3 +1,13 @@
+// 云平台网关场景：把站内导航链接补上 sharecode（浏览器端拼接，不依赖服务端）
+document.addEventListener("DOMContentLoaded", () => {
+  const q = window.location.search;
+  if (!q) return;
+  document.querySelectorAll('a[href^="/"]').forEach(a => {
+    const href = a.getAttribute("href");
+    if (href && !href.includes("?")) a.setAttribute("href", href + q);
+  });
+});
+
 // SmartGuard-ReID 前端交互：抓帧 / 点击框选 / 检索展示
 let currentKey = null;
 let currentBoxes = [];
