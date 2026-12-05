@@ -32,6 +32,7 @@ function withQS(path) {
 
 function setStatus(text, sticky) {
   const el = document.getElementById("status");
+  if (!el) { console.warn("缺少 #status 元素，提示信息:", text); return; }
   el.textContent = text;
   el.classList.remove("hidden");
   if (!sticky) setTimeout(() => el.classList.add("hidden"), 4000);

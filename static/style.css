@@ -179,6 +179,14 @@ input[type="file"]::file-selector-button {
   background: rgba(10, 28, 52, 0.92); border: 1px solid var(--accent);
   color: var(--text); border-radius: 10px; padding: 12px 20px; font-size: 14px;
 }
+/* 操作状态提示条（抓帧/检索过程中的进度与错误信息，main.js setStatus 输出目标） */
+.status {
+  position: fixed; top: 74px; left: 50%; transform: translateX(-50%);
+  z-index: 99; max-width: 80vw;
+  background: rgba(10, 28, 52, 0.92); border: 1px solid var(--accent);
+  color: var(--text); border-radius: 10px; padding: 12px 20px; font-size: 14px;
+  text-align: center;
+}
 .hidden { display: none !important; }
 
 /* ---------- 算法解析 / 关于 ---------- */

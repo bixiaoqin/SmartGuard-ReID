@@ -1,4 +1,4 @@
-<!-- build: reid-20261205c -->
+<!-- build: reid-20261205d -->
 {% set q = ('?' ~ request.query_string.decode()) if request.query_string else '' %}
 <!DOCTYPE html>
 <html lang="zh">
@@ -38,6 +38,7 @@ document.write('<link rel="stylesheet" href="/static/style.css' + window.locatio
 </footer>
 
 <div id="toast" class="toast hidden"></div>
+<div id="status" class="status hidden"></div>
 <script>
 document.write('<script src="/static/main.js' + window.location.search + '"><\/script>');
 document.write('<script src="/static/stars.js' + window.location.search + '"><\/script>');
