@@ -2,6 +2,16 @@
 let currentKey = null;
 let currentBoxes = [];
 
+// 顶部导航"登录/注册"的演示提示
+function showToast(text) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = text;
+  el.classList.remove("hidden");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.add("hidden"), 3000);
+}
+
 function setStatus(text, sticky) {
   const el = document.getElementById("status");
   el.textContent = text;

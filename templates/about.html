@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}关于我们 · RE-ID SYSTEM{% endblock %}
+{% block content %}
+<div class="container page">
+  <section class="panel">
+    <h2>项目简介</h2>
+    <p class="about-p">SmartGuard-ReID 是一项大学生创新创业训练计划项目成果：面向智慧安防场景的跨镜头行人重识别（Person Re-Identification）系统。当目标行人离开某个摄像头的视野后，系统可依据其外观特征，在其他机位的画面中重新锁定同一人，为公共安全提供跨镜头追踪能力。</p>
+    <p class="about-p">当前版本为可视化交互原型：支持监控视频流接入、画面点选目标、跨镜头检索，并提供图片上传检索备用入口，全部功能已在公网环境中验证可用。</p>
+  </section>
+
+  <section class="panel">
+    <h2>团队分工</h2>
+    <ul class="algo-list">
+      <li><b>算法组</b> —— 行人重识别模型训练与改进（CLIP-ReID 等新引擎），三场景定量评测（常规 / 遮挡 / 换衣）。</li>
+      <li><b>系统组</b> —— 原型系统集成：视频流接入、目标框选交互、特征引擎接入与 Web 可视化，GitHub 仓库协作与工程规范。</li>
+      <li><b>部署验证</b> —— 云端公网部署、边缘端 TensorRT FP16 量化加速（规划中，目标单路 ≥ 20 FPS）。</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>开源仓库</h2>
+    <p class="about-p">代码托管于 GitHub：<a class="link" href="https://github.com/bixiaoqin/SmartGuard-ReID" target="_blank" rel="noopener">github.com/bixiaoqin/SmartGuard-ReID</a>，含环境搭建文档与一键演示脚本，克隆后即可复现全部演示。</p>
+  </section>
+</div>
+{% endblock %}

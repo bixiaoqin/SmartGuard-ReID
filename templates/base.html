@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}RE-ID SYSTEM · 智能行人重识别{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<canvas id="starfield"></canvas>
+
+<header class="nav">
+  <a class="logo" href="/">RE-ID <span>SYSTEM</span></a>
+  <nav class="navlinks">
+    <a href="/" class="{{ 'active' if request.path == '/' }}">项目介绍</a>
+    <a href="/compare" class="{{ 'active' if request.path == '/compare' }}">比对分析</a>
+    <a href="/algo" class="{{ 'active' if request.path == '/algo' }}">算法解析</a>
+    <a href="/about" class="{{ 'active' if request.path == '/about' }}">关于我们</a>
+  </nav>
+  <div class="navauth">
+    <button class="btn ghost sm" onclick="showToast('演示版暂未开放登录，所有功能可直接使用')">登录</button>
+    <button class="btn solid sm" onclick="showToast('演示版暂未开放注册，所有功能可直接使用')">注册</button>
+  </div>
+</header>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="foot">
+  SmartGuard-ReID · 面向智慧安防的跨镜头行人重识别系统 —— 大学生创新创业训练计划项目
+</footer>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/main.js"></script>
+<script src="/static/stars.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

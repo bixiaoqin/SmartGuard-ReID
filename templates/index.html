@@ -1,57 +1,36 @@
-<!DOCTYPE html>
-<html lang="zh">
-<head>
-<meta charset="utf-8">
-<title>SmartGuard-ReID 安防追踪原型系统</title>
-<link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-<h1>SmartGuard-ReID 安防追踪原型系统</h1>
-<p class="sub">视频流接入 · 目标框选 · 跨镜头检索 —— 行人重识别（ReID）演示</p>
-
-<!-- ============ 入口 A：监控视频 跨镜头检索 ============ -->
-<section>
-  <h2>入口 A：监控视频 · 跨镜头检索</h2>
-  <div class="row">
-    <label>监控视频（机位）：
-      <select id="videoSel">
-        {% for v in videos %}<option value="{{ v }}">{{ v }}</option>{% endfor %}
-        {% if not videos %}<option value="">（未找到视频，请检查 config.py 的 CAMPUS_VIDEO_DIR）</option>{% endif %}
-      </select>
-    </label>
-    <label>起始秒数：<input type="number" id="seek" value="30" min="0" step="10" class="num"></label>
-    <button id="grabBtn" onclick="grabFrame()">抓取画面并检测</button>
+{% extends "base.html" %}
+{% block title %}RE-ID SYSTEM · 面向公共安全的智能行人重识别系统{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1 class="hero-l1">面向公共安全的</h1>
+  <h1 class="hero-l2">智能行人重识别系统</h1>
+  <p class="hero-sub">基于深度学习的跨摄像头行人追踪与识别平台，实现多场景下目标的精准匹配与实时分析</p>
+  <div class="hero-btns">
+    <a class="btn solid lg" href="/compare">立即体验</a>
+    <a class="btn outline lg" href="/algo">了解更多</a>
   </div>
-  <p class="hint">首次抓取需要在视频中扫描行人（CPU 约 10~60 秒），请耐心等待提示。</p>
+  <div class="scroll-hint">SCROLL</div>
+</section>
 
-  <div id="frameArea" class="hidden">
-    <p>在画面上<strong>点击目标行人</strong>（红框），系统将其作为 query 去其他机位的图库中检索：</p>
-    <img id="frameImg" onclick="onFrameClick(event)" title="点击目标行人">
-    <div id="boxBtns" class="boxbtns"></div>
+<section class="container feat-row">
+  <div class="feat-card">
+    <div class="feat-ico">📹</div>
+    <h3>视频流接入</h3>
+    <p>接入多机位监控视频流，YOLOv8 实时检测行人，ByteTrack 持续编号追踪</p>
+  </div>
+  <div class="feat-card">
+    <div class="feat-ico">🎯</div>
+    <h3>目标框选</h3>
+    <p>在监控画面上点击目标行人，系统自动裁剪其图像作为检索依据</p>
+  </div>
+  <div class="feat-card">
+    <div class="feat-ico">🔍</div>
+    <h3>跨镜头检索</h3>
+    <p>提取行人特征，在其他机位的图库中按相似度排序，锁定同一目标</p>
   </div>
 </section>
 
-<!-- ============ 入口 B：上传图片检索 ============ -->
-<section>
-  <h2>入口 B：上传图片检索</h2>
-  <form id="uploadForm" onsubmit="return uploadQuery(event)">
-    <input type="file" id="imgFile" accept="image/*" required>
-    <button type="submit">上传并检索</button>
-  </form>
-  <p class="hint">上传一张包含行人的图片，自动检测第一个行人作为 query，在 Market-1501 跨镜头图库（data/gallery）中检索。视频框选入口则使用 CAMPUS 机位图库——两条入口各自配对同源图库。</p>
+<section class="container flow-banner">
+  <span>监控画面</span><i>→</i><span>行人检测</span><i>→</i><span>点击框选</span><i>→</i><span>特征比对</span><i>→</i><span>跨镜头锁定</span>
 </section>
-
-<!-- ============ 检索结果 ============ -->
-<section id="resultArea" class="hidden">
-  <h2>跨镜头检索结果</h2>
-  <img id="rankImg" alt="rank list">
-  <table id="resultTable">
-    <thead><tr><th>排名</th><th>相似度</th><th>图库文件</th></tr></thead>
-    <tbody></tbody>
-  </table>
-</section>
-
-<div id="status" class="hidden"></div>
-<script src="/static/main.js"></script>
-</body>
-</html>
+{% endblock %}

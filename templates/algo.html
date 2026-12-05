@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}算法解析 · RE-ID SYSTEM{% endblock %}
+{% block content %}
+<div class="container page">
+  <section class="panel">
+    <h2>技术流水线</h2>
+    <div class="pipeline">
+      <div class="pstep"><b>① 视频流</b><small>多机位监控视频<br>逐帧解码</small></div>
+      <div class="pstep"><b>② 行人检测</b><small>YOLOv8n 实时检测<br>置信度 ≥ 0.5</small></div>
+      <div class="pstep"><b>③ 多目标跟踪</b><small>ByteTrack 分配持续 ID<br>遮挡再现不丢目标</small></div>
+      <div class="pstep"><b>④ 目标框选</b><small>点击画面行人<br>裁剪为 query</small></div>
+      <div class="pstep"><b>⑤ 特征提取</b><small>FastReID ResNet50<br>2048 维特征向量</small></div>
+      <div class="pstep"><b>⑥ 跨镜头检索</b><small>余弦相似度排序<br>输出 Rank-List</small></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>核心技术</h2>
+    <ul class="algo-list">
+      <li><b>行人检测（YOLOv8n）</b> —— 单阶段目标检测，兼顾速度与精度；运行时经置信度门槛（0.5）与 NMS 去重后输出行人边界框。</li>
+      <li><b>多目标跟踪（ByteTrack）</b> —— 关联前后帧检测框，为每个行人分配持续编号，目标短暂遮挡后再次出现仍保持同一 ID。</li>
+      <li><b>行人重识别（FastReID · BoT ResNet50）</b> —— 提取对光照、姿态、视角鲁棒的 2048 维外观特征（L2 归一化），主干为在 Market-1501 上预训练的 ResNet50 + BNNeck 结构。</li>
+      <li><b>相似度检索</b> —— 归一化后以余弦相似度比对 query 与图库全部行人，Top-K 排序生成 Rank-List，实现"不同摄像头认出同一个人"。</li>
+      <li><b>可替换引擎架构</b> —— 系统各模块只依赖"图片 → 特征向量"接口，检测与识别解耦；新引擎（CLIP-ReID 等）只需替换特征模块，前端与其余流水线零改动。</li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

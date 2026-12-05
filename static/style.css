@@ -1,21 +1,212 @@
-body { font-family: "Microsoft YaHei", sans-serif; max-width: 960px; margin: 0 auto; padding: 16px; color: #222; }
-h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
-h2 { font-size: 17px; font-weight: 500; border-left: 4px solid #185FA5; padding-left: 10px; }
-.sub { color: #666; margin-top: 0; }
-section { border: 1px solid #ddd; border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
-.row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-.num { width: 70px; }
-button { background: #185FA5; color: #fff; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer; font-size: 14px; }
-button:hover { background: #0C447C; }
-input[type=file] { font-size: 13px; }
-#frameImg { max-width: 100%; border: 1px solid #ccc; cursor: crosshair; display: block; margin: 8px 0; }
-.boxbtns { display: flex; gap: 8px; flex-wrap: wrap; }
-.boxbtns button { background: #639922; font-size: 13px; padding: 5px 10px; }
-.boxbtns button:hover { background: #27500A; }
-#rankImg { max-width: 100%; border: 1px solid #ccc; margin: 8px 0; }
-table { border-collapse: collapse; font-size: 13px; }
-th, td { border: 1px solid #ccc; padding: 4px 10px; text-align: left; }
-th { background: #E6F1FB; }
-.hint { color: #888; font-size: 12px; }
-.hidden { display: none; }
-#status { position: fixed; bottom: 20px; right: 20px; background: #185FA5; color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 14px; }
+/* ============================================================
+   RE-ID SYSTEM 深色科技风主题
+   深海军蓝底 + 星空粒子 + 青蓝高亮 + 白色胶囊按钮
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-deep: #081527;
+  --bg-mid:  #0d2140;
+  --accent:  #4fc3f7;
+  --accent2: #2f7cd8;
+  --text:    #e8f1fb;
+  --text-dim:#8fa6c0;
+  --panel:   rgba(255, 255, 255, 0.045);
+  --panel-border: rgba(120, 180, 240, 0.18);
+}
+
+html, body { height: 100%; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 700px at 50% -10%, #12325e 0%, var(--bg-mid) 45%, var(--bg-deep) 100%) fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 星空画布 ---------- */
+#starfield { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.nav, main, .foot { position: relative; z-index: 1; }
+
+/* ---------- 导航栏 ---------- */
+.nav {
+  display: flex; align-items: center; gap: 40px;
+  padding: 18px 48px;
+  background: rgba(8, 21, 39, 0.55);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(120, 180, 240, 0.10);
+  position: sticky; top: 0; z-index: 10;
+}
+.logo {
+  font-size: 20px; font-weight: bold; letter-spacing: 3px;
+  color: var(--accent); text-decoration: none; white-space: nowrap;
+}
+.logo span { color: var(--text); }
+.navlinks { display: flex; gap: 30px; flex: 1; justify-content: center; }
+.navlinks a {
+  color: var(--text); text-decoration: none; font-size: 14.5px;
+  padding: 6px 2px; border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.navlinks a:hover { color: var(--accent); }
+.navlinks a.active { color: var(--accent); border-bottom-color: var(--accent); }
+.navauth { display: flex; gap: 10px; }
+
+/* ---------- 按钮体系 ---------- */
+.btn {
+  border: 1px solid transparent; border-radius: 999px;
+  cursor: pointer; font-family: inherit; font-size: 14px;
+  padding: 9px 22px; transition: all .2s; text-decoration: none; display: inline-block;
+}
+.btn.solid { background: #f2f7fd; color: #0b1b33; font-weight: 600; }
+.btn.solid:hover { background: var(--accent); color: #04101f; box-shadow: 0 0 18px rgba(79,195,247,.45); }
+.btn.outline { background: transparent; color: var(--text); border-color: rgba(232,241,251,.55); }
+.btn.outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn.ghost { background: transparent; color: var(--text); border-color: rgba(232,241,251,.4); padding: 7px 18px; }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn.sm { font-size: 13px; }
+.btn.lg { font-size: 15px; padding: 12px 34px; }
+
+/* ---------- 落地页 Hero ---------- */
+.hero {
+  min-height: calc(100vh - 200px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 60px 24px 30px;
+}
+.hero-l1 {
+  font-size: clamp(34px, 5vw, 56px); font-weight: 700;
+  background: linear-gradient(90deg, #6fd6ff, #3aa0f0);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  letter-spacing: 4px;
+}
+.hero-l2 {
+  font-size: clamp(40px, 6vw, 68px); font-weight: 800;
+  color: #ffffff; letter-spacing: 6px; margin-top: 6px;
+  text-shadow: 0 0 30px rgba(79,195,247,.35);
+}
+.hero-sub { color: var(--text-dim); font-size: 16px; margin-top: 26px; max-width: 640px; line-height: 1.8; }
+.hero-btns { display: flex; gap: 18px; margin-top: 40px; }
+.scroll-hint {
+  margin-top: 70px; color: var(--text-dim); font-size: 12px; letter-spacing: 6px;
+  animation: blink 2.2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+
+/* ---------- 落地页特性卡 ---------- */
+.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.feat-row {
+  display: flex; gap: 20px; padding-bottom: 40px;
+  flex-wrap: wrap; justify-content: center;
+}
+.feat-card {
+  flex: 1 1 280px; background: var(--panel);
+  border: 1px solid var(--panel-border); border-radius: 14px;
+  padding: 28px 24px; text-align: center;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+.feat-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 8px 30px rgba(47,124,216,.25); }
+.feat-ico { font-size: 34px; }
+.feat-card h3 { margin: 12px 0 10px; font-size: 18px; color: var(--accent); letter-spacing: 2px; }
+.feat-card p { color: var(--text-dim); font-size: 14px; line-height: 1.7; }
+
+.flow-banner {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  flex-wrap: wrap; padding: 26px 24px 50px;
+}
+.flow-banner span {
+  background: var(--panel); border: 1px solid var(--panel-border);
+  border-radius: 999px; padding: 8px 18px; font-size: 13.5px; color: var(--text);
+}
+.flow-banner i { color: var(--accent); font-style: normal; }
+
+/* ---------- 功能页容器与面板 ---------- */
+.page { padding: 40px 24px 60px; width: 100%; max-width: 1080px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 26px 30px;
+  margin-bottom: 26px;
+}
+.panel h2 { font-size: 19px; letter-spacing: 1px; margin-bottom: 18px; color: var(--text); }
+.tag {
+  display: inline-block; background: linear-gradient(90deg, var(--accent2), var(--accent));
+  color: #04101f; font-size: 13px; font-weight: 700;
+  border-radius: 6px; padding: 3px 12px; margin-right: 12px; letter-spacing: 1px;
+}
+
+.row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.row label { color: var(--text-dim); font-size: 14px; display: flex; align-items: center; gap: 8px; }
+select, input[type="number"], input[type="file"] {
+  background: rgba(10, 28, 52, 0.8); color: var(--text);
+  border: 1px solid var(--panel-border); border-radius: 8px;
+  padding: 8px 12px; font-family: inherit; font-size: 14px;
+}
+select:focus, input:focus { outline: none; border-color: var(--accent); }
+input[type="file"]::file-selector-button {
+  background: transparent; color: var(--accent); border: 1px solid var(--accent);
+  border-radius: 999px; padding: 6px 16px; margin-right: 12px; cursor: pointer; font-family: inherit;
+}
+.num { width: 90px; }
+.hint { color: var(--text-dim); font-size: 13px; line-height: 1.7; margin: 8px 0; }
+
+#frameImg, #rankImg {
+  max-width: 100%; border-radius: 10px; border: 1px solid var(--panel-border);
+  display: block; margin: 12px 0; cursor: crosshair;
+}
+#rankImg { cursor: default; }
+.boxbtns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.boxbtns .btn { font-size: 13px; }
+
+#resultTable { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+#resultTable th {
+  text-align: left; color: var(--accent); font-weight: 600;
+  padding: 10px 12px; border-bottom: 1px solid var(--panel-border);
+}
+#resultTable td { padding: 10px 12px; color: var(--text); border-bottom: 1px solid rgba(120,180,240,.08); }
+#resultTable tr:hover td { background: rgba(79,195,247,.06); }
+
+#status {
+  position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+  background: rgba(10, 28, 52, 0.92); border: 1px solid var(--accent);
+  color: var(--text); border-radius: 999px; padding: 10px 26px;
+  font-size: 14px; z-index: 99; box-shadow: 0 0 24px rgba(79,195,247,.3);
+}
+.toast {
+  position: fixed; top: 74px; right: 30px; z-index: 99;
+  background: rgba(10, 28, 52, 0.92); border: 1px solid var(--accent);
+  color: var(--text); border-radius: 10px; padding: 12px 20px; font-size: 14px;
+}
+.hidden { display: none !important; }
+
+/* ---------- 算法解析 / 关于 ---------- */
+.pipeline { display: flex; gap: 12px; flex-wrap: wrap; }
+.pstep {
+  flex: 1 1 150px; background: rgba(47,124,216,.10);
+  border: 1px solid var(--panel-border); border-radius: 12px;
+  padding: 18px 14px; text-align: center;
+}
+.pstep b { color: var(--accent); display: block; font-size: 15px; margin-bottom: 8px; }
+.pstep small { color: var(--text-dim); font-size: 12.5px; line-height: 1.6; display: block; }
+.algo-list { list-style: none; }
+.algo-list li { color: var(--text-dim); font-size: 14.5px; line-height: 1.9; padding: 8px 0; border-bottom: 1px dashed rgba(120,180,240,.12); }
+.algo-list li b { color: var(--text); }
+.about-p { color: var(--text-dim); font-size: 14.5px; line-height: 2; margin-bottom: 12px; }
+.link { color: var(--accent); text-decoration: none; }
+.link:hover { text-decoration: underline; }
+
+/* ---------- 页脚 ---------- */
+.foot {
+  text-align: center; color: var(--text-dim); font-size: 12.5px;
+  padding: 22px; border-top: 1px solid rgba(120,180,240,.10);
+}
+
+/* ---------- 窄屏适配 ---------- */
+@media (max-width: 760px) {
+  .nav { padding: 12px 18px; gap: 14px; flex-wrap: wrap; }
+  .navlinks { order: 3; width: 100%; justify-content: center; gap: 18px; }
+  .hero-l2 { letter-spacing: 2px; }
+  .panel { padding: 20px 16px; }
+}

@@ -149,7 +149,26 @@ def list_videos():
 
 @app.route("/")
 def index():
-    return render_template("index.html", videos=list_videos())
+    """落地页：项目介绍（深色科技风 Hero + 特性卡）"""
+    return render_template("index.html")
+
+
+@app.route("/compare")
+def compare():
+    """比对分析功能页：入口A 视频框选跨镜头检索 + 入口B 上传图片检索"""
+    return render_template("compare.html", videos=list_videos())
+
+
+@app.route("/algo")
+def algo():
+    """算法解析页"""
+    return render_template("algo.html")
+
+
+@app.route("/about")
+def about():
+    """关于我们页"""
+    return render_template("about.html")
 
 
 @app.route("/frame", methods=["POST"])

@@ -17,12 +17,16 @@ import app as A  # noqa: E402
 def main():
     c = A.app.test_client()
 
-    # 1) 首页
+    # 1) 落地页 + 比对分析功能页
     r = c.get("/")
+    assert r.status_code == 200, r.status_code
+    landing = r.data.decode("utf-8")
+    assert "智能行人重识别系统" in landing, "落地页标题缺失"
+    r = c.get("/compare")
     assert r.status_code == 200, r.status_code
     html = r.data.decode("utf-8")
     has_video = "view-HC1.mp4" in html
-    print(f"[1] 首页 OK，视频选项存在: {has_video}")
+    print(f"[1] 落地页+功能页 OK，视频选项存在: {has_video}")
 
     # 2) 抓帧（首次请求会触发引擎 + 图库加载，较慢）
     r = c.post("/frame", json={"video": "view-HC1.mp4", "seek": 30})
