@@ -1,21 +1,22 @@
+{% set q = ('?' ~ request.query_string.decode()) if request.query_string else '' %}
 <!DOCTYPE html>
 <html lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}RE-ID SYSTEM · 智能行人重识别{% endblock %}</title>
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/style.css{{ q }}">
 </head>
 <body>
 <canvas id="starfield"></canvas>
 
 <header class="nav">
-  <a class="logo" href="/">RE-ID <span>SYSTEM</span></a>
+  <a class="logo" href="/{{ q }}">RE-ID <span>SYSTEM</span></a>
   <nav class="navlinks">
-    <a href="/" class="{{ 'active' if request.path == '/' }}">项目介绍</a>
-    <a href="/compare" class="{{ 'active' if request.path == '/compare' }}">比对分析</a>
-    <a href="/algo" class="{{ 'active' if request.path == '/algo' }}">算法解析</a>
-    <a href="/about" class="{{ 'active' if request.path == '/about' }}">关于我们</a>
+    <a href="/{{ q }}" class="{{ 'active' if request.path == '/' }}">项目介绍</a>
+    <a href="/compare{{ q }}" class="{{ 'active' if request.path == '/compare' }}">比对分析</a>
+    <a href="/algo{{ q }}" class="{{ 'active' if request.path == '/algo' }}">算法解析</a>
+    <a href="/about{{ q }}" class="{{ 'active' if request.path == '/about' }}">关于我们</a>
   </nav>
   <div class="navauth">
     <button class="btn ghost sm" onclick="showToast('演示版暂未开放登录，所有功能可直接使用')">登录</button>
@@ -32,8 +33,8 @@
 </footer>
 
 <div id="toast" class="toast hidden"></div>
-<script src="/static/main.js"></script>
-<script src="/static/stars.js"></script>
+<script src="/static/main.js{{ q }}"></script>
+<script src="/static/stars.js{{ q }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

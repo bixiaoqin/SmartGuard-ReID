@@ -12,6 +12,14 @@ function showToast(text) {
   showToast._t = setTimeout(() => el.classList.add("hidden"), 3000);
 }
 
+// 云平台网关要求所有子路径带 ?sharecode=...，否则 403。
+// 本地开发无该参数时原样返回，行为不变。
+function withQS(path) {
+  const q = window.location.search;
+  if (!q) return path;
+  return path + (path.includes("?") ? "&" + q.slice(1) : q);
+}
+
 function setStatus(text, sticky) {
   const el = document.getElementById("status");
   el.textContent = text;
@@ -25,7 +33,7 @@ async function grabFrame() {
   const seek = parseFloat(document.getElementById("seek").value || 0);
   setStatus("正在扫描视频中带行人的画面，请稍候（CPU 约 10~60 秒）...", true);
   try {
-    const resp = await fetch("/frame", {
+    const resp = await fetch(withQS("/frame"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ video, seek })
@@ -35,7 +43,7 @@ async function grabFrame() {
     currentKey = data.key;
     currentBoxes = data.boxes;
     const img = document.getElementById("frameImg");
-    img.src = data.image + "?t=" + Date.now();
+    img.src = withQS(data.image + "?t=" + Date.now());
     img.onload = () => { img.dataset.w = img.naturalWidth; img.dataset.h = img.naturalHeight; };
     renderBoxButtons();
     document.getElementById("frameArea").classList.remove("hidden");
@@ -75,7 +83,7 @@ function onFrameClick(ev) {
 async function selectPerson(bbox) {
   setStatus("正在跨镜头检索（提取特征 + 比对图库）...", true);
   try {
-    const resp = await fetch("/select", {
+    const resp = await fetch(withQS("/select"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ key: currentKey, bbox })
@@ -93,7 +101,7 @@ async function uploadQuery(ev) {
   form.append("image", file);
   setStatus("正在检索上传图片中的行人...", true);
   try {
-    const resp = await fetch("/upload", { method: "POST", body: form });
+    const resp = await fetch(withQS("/upload"), { method: "POST", body: form });
     const data = await resp.json();
     showResult(data);
   } catch (e) { setStatus("请求失败: " + e); }
@@ -102,7 +110,7 @@ async function uploadQuery(ev) {
 
 function showResult(data) {
   if (data.error) { setStatus("出错: " + data.error); return; }
-  document.getElementById("rankImg").src = data.rank_list + "?t=" + Date.now();
+  document.getElementById("rankImg").src = withQS(data.rank_list + "?t=" + Date.now());
   const tbody = document.querySelector("#resultTable tbody");
   tbody.innerHTML = "";
   data.results.forEach(r => {
