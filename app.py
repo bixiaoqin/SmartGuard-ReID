@@ -136,7 +136,19 @@ def list_videos():
 
 @app.route("/")
 def index():
-    return render_template("index.html", videos=list_videos())
+    return render_template("index.html")
+
+
+@app.route("/video")
+def video_page():
+    """入口 A 子页面：监控视频 · 跨镜头检索"""
+    return render_template("video.html", videos=list_videos())
+
+
+@app.route("/image")
+def image_page():
+    """入口 B 子页面：上传图片检索"""
+    return render_template("upload.html")
 
 
 @app.route("/frame", methods=["POST"])

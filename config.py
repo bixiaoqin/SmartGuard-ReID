@@ -17,7 +17,7 @@ REID_WEIGHTS = WEIGHTS_DIR / "market_bot_R50.pth"  # 旧引擎 FastReID R50（�
 
 # ---------- FastReID ----------
 FASTREID_ROOT = ROOT / "fast-reid"
-FASTREID_CONFIG = FASTREID_ROOT / "configs" / "Market1501" / "bagtricks_R50-ibn.yml"
+FASTREID_CONFIG = FASTREID_ROOT / "configs" / "Market1501" / "bagtricks_R50.yml"  # 与 extractor.py 实际加载的一致（权重为非 IBN 变体）
 
 # ---------- 数据 ----------
 DATA_DIR = ROOT / "data"

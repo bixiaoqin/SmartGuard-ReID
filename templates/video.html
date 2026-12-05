@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>入口 A · 监控视频检索 - SmartGuard-ReID</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="page">
+
+  <header class="sub-header">
+    <a class="back-link" href="/">&#8592; 返回首页</a>
+    <h1 class="page-title">入口 A · 监控视频检索</h1>
+    <p class="sub">抓取监控画面 → 点击目标行人 → 跨镜头检索（CAMPUS 机位图库）</p>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <label class="field">
+        <span class="field-label">监控视频（机位）</span>
+        <select id="videoSel">
+          {% for v in videos %}<option value="{{ v }}">{{ v }}</option>{% endfor %}
+          {% if not videos %}<option value="">（未找到视频，请检查 config.py 的 CAMPUS_VIDEO_DIR）</option>{% endif %}
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">起始秒数</span>
+        <input type="number" id="seek" value="30" min="0" step="10" class="num">
+      </label>
+      <button id="grabBtn" class="btn-primary ripple-btn" onclick="grabFrame()">抓取画面并检测</button>
+    </div>
+    <p class="hint">首次抓取需要在视频中扫描行人（CPU 约 10~60 秒），请耐心等待提示。</p>
+
+    <div id="frameArea" class="hidden">
+      <p class="frame-tip">在画面上<strong>点击目标行人</strong>（红框），系统将其作为 query 去其他机位的图库中检索：</p>
+      <img id="frameImg" onclick="onFrameClick(event)" title="点击目标行人">
+      <div id="boxBtns" class="boxbtns"></div>
+    </div>
+  </section>
+
+  <section id="resultArea" class="card hidden">
+    <h2><span class="num-badge ok">&#10003;</span>跨镜头检索结果</h2>
+    <img id="rankImg" alt="rank list">
+    <table id="resultTable">
+      <thead><tr><th>排名</th><th>相似度</th><th>图库文件</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</div>
+
+<div id="status" class="hidden"></div>
+<script src="/static/particles.js"></script>
+<script src="/static/main.js"></script>
+</body>
+</html>

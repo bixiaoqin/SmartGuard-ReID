@@ -90,6 +90,30 @@ async function uploadQuery(ev) {
   return false;
 }
 
+// 文件选择后在界面上显示文件名（仅入口 B 页面存在该元素）
+const imgFileEl = document.getElementById("imgFile");
+if (imgFileEl) {
+  imgFileEl.addEventListener("change", function () {
+    const name = this.files[0] ? this.files[0].name : "未选择文件";
+    document.getElementById("fileName").textContent = name;
+  });
+}
+
+// 涟漪点击特效：适用于所有带 ripple-btn 类的按钮
+document.addEventListener("click", function (e) {
+  const btn = e.target.closest(".ripple-btn");
+  if (!btn) return;
+  const rect = btn.getBoundingClientRect();
+  const circle = document.createElement("span");
+  const size = Math.max(rect.width, rect.height);
+  circle.className = "ripple-circle";
+  circle.style.width = circle.style.height = size + "px";
+  circle.style.left = (e.clientX - rect.left - size / 2) + "px";
+  circle.style.top = (e.clientY - rect.top - size / 2) + "px";
+  btn.appendChild(circle);
+  setTimeout(() => circle.remove(), 600);
+});
+
 function showResult(data) {
   if (data.error) { setStatus("出错: " + data.error); return; }
   document.getElementById("rankImg").src = data.rank_list + "?t=" + Date.now();

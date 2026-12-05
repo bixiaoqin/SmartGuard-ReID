@@ -2,56 +2,59 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SmartGuard-ReID 安防追踪原型系统</title>
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<h1>SmartGuard-ReID 安防追踪原型系统</h1>
-<p class="sub">视频流接入 · 目标框选 · 跨镜头检索 —— 行人重识别（ReID）演示</p>
 
-<!-- ============ 入口 A：监控视频 跨镜头检索 ============ -->
-<section>
-  <h2>入口 A：监控视频 · 跨镜头检索</h2>
-  <div class="row">
-    <label>监控视频（机位）：
-      <select id="videoSel">
-        {% for v in videos %}<option value="{{ v }}">{{ v }}</option>{% endfor %}
-        {% if not videos %}<option value="">（未找到视频，请检查 config.py 的 CAMPUS_VIDEO_DIR）</option>{% endif %}
-      </select>
-    </label>
-    <label>起始秒数：<input type="number" id="seek" value="30" min="0" step="10" class="num"></label>
-    <button id="grabBtn" onclick="grabFrame()">抓取画面并检测</button>
+<canvas id="particles"></canvas>
+
+<div class="page home">
+
+  <header class="hero">
+    <div class="hero-badge">Person Re-Identification</div>
+    <h1>SmartGuard<span class="accent">-ReID</span></h1>
+    <p class="sub">视频流接入 · 目标框选 · 跨镜头检索</p>
+    <div class="hero-tags">
+      <span>YOLOv8 + ByteTrack</span>
+      <span>FastReID BoT(R50)</span>
+      <span>跨镜头检索</span>
+    </div>
+  </header>
+
+  <!-- ============ 两个入口 ============ -->
+  <div class="entry-cards">
+
+    <a class="entry-card" href="/video">
+      <div class="entry-icon">
+        <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="10" width="36" height="24" rx="4"/>
+          <polygon points="21,17 30,22 21,27" fill="currentColor" stroke="none"/>
+          <line x1="14" y1="40" x2="34" y2="40"/>
+        </svg>
+      </div>
+      <h3>入口 A · 监控视频检索</h3>
+      <p>从 CAMPUS 多机位监控视频中抓取画面，点击目标行人，到其他机位图库中跨镜头检索</p>
+      <span class="entry-go">进入 <i>&#8594;</i></span>
+    </a>
+
+    <a class="entry-card" href="/image">
+      <div class="entry-icon">
+        <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="8" width="32" height="32" rx="4"/>
+          <circle cx="18" cy="19" r="3"/>
+          <polyline points="12,34 21,24 27,30 33,22 40,28"/>
+        </svg>
+      </div>
+      <h3>入口 B · 上传图片检索</h3>
+      <p>上传一张包含行人的图片，自动检测并提取特征，在 Market-1501 跨镜头图库中检索</p>
+      <span class="entry-go">进入 <i>&#8594;</i></span>
+    </a>
+
   </div>
-  <p class="hint">首次抓取需要在视频中扫描行人（CPU 约 10~60 秒），请耐心等待提示。</p>
+</div>
 
-  <div id="frameArea" class="hidden">
-    <p>在画面上<strong>点击目标行人</strong>（红框），系统将其作为 query 去其他机位的图库中检索：</p>
-    <img id="frameImg" onclick="onFrameClick(event)" title="点击目标行人">
-    <div id="boxBtns" class="boxbtns"></div>
-  </div>
-</section>
-
-<!-- ============ 入口 B：上传图片检索 ============ -->
-<section>
-  <h2>入口 B：上传图片检索</h2>
-  <form id="uploadForm" onsubmit="return uploadQuery(event)">
-    <input type="file" id="imgFile" accept="image/*" required>
-    <button type="submit">上传并检索</button>
-  </form>
-  <p class="hint">上传一张包含行人的图片，自动检测第一个行人作为 query，在 Market-1501 跨镜头图库（data/gallery）中检索。视频框选入口则使用 CAMPUS 机位图库——两条入口各自配对同源图库。</p>
-</section>
-
-<!-- ============ 检索结果 ============ -->
-<section id="resultArea" class="hidden">
-  <h2>跨镜头检索结果</h2>
-  <img id="rankImg" alt="rank list">
-  <table id="resultTable">
-    <thead><tr><th>排名</th><th>相似度</th><th>图库文件</th></tr></thead>
-    <tbody></tbody>
-  </table>
-</section>
-
-<div id="status" class="hidden"></div>
-<script src="/static/main.js"></script>
+<script src="/static/particles.js"></script>
 </body>
 </html>
